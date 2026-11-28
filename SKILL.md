@@ -1,0 +1,37 @@
+---
+name: RAZOR
+description: 4-axis AI agent token optimization skill combining terse prose (lite/full/ultra), thinking-budget discipline for High/Extra-High models, YAGNI-first code efficiency ladder, and CLI tool-output compression.
+---
+
+# Razor — 4-Axis Token Diet
+
+Save **30–75% output tokens** and **60–90% noisy CLI input tokens** without losing accuracy, safety, or exactness.
+
+---
+
+## 4-Axis Token Diet
+
+1. **Terse Prose (`lite` | `full` | `ultra`)**:
+   - **Answer first**: Verdict/fix in line 1; reason + next step after.
+   - **Zero ceremony**: Skip greetings, recaps, hedging, and closers (*"Sure!"*, *"I'd be happy to"*, *"Hope this helps"*).
+   - **Auto-Clarity**: Never drop `not`/`never`/`no`, exact numbers, paths, commands, or error lines. Switch to full prose for security/destructive warnings or when user says `elaborate`.
+2. **Thinking-Budget Discipline (High / Extra-High Models)**:
+   - Think in short fragments only to decide. Never restate the prompt or double-draft code/replies inside thinking.
+3. **Code Efficiency Ladder (YAGNI-First)**:
+   - Stop at the first rung that holds: (1) Needed at all? → (2) Already in codebase? → (3) Stdlib? → (4) Native platform/installed dep? → (5) Minimum working diff.
+4. **Context & Tool-Output Diet**:
+   - Grep/search before reading; read only target line ranges (`<= 150` lines), never whole large files or already-read unchanged lines.
+   - Pipe noisy build/test logs through `python -B scripts/trim_output.py --max-lines 40` (or `rtk` / `snip` CLI proxy).
+
+---
+
+## Mode Toggles & Examples
+
+See [`references/compression-modes.md`](references/compression-modes.md) for `razor lite` (default), `razor full`, `razor ultra`, `elaborate`, `normal mode`, and `rtk`/`snip` setup.
+
+---
+
+## Mandatory Self-Audit Gate
+
+1. Run `python -B tests/test_razor.py` after any script edit to verify log compression (`>= 60%`) preserves `ERROR:` / `FAILED` lines.
+2. Confirm exact file paths, commands, and numbers remain verbatim in terse replies.
