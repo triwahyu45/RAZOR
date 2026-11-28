@@ -29,9 +29,10 @@ git clone https://github.com/triwahyu45/RAZOR.git ~/.claude/skills/RAZOR
 ## Included Files
 
 - `SKILL.md` — 4-Axis Token Diet, mode toggles, & Self-Audit Gate
-- `references/compression-modes.md` — EN/ID before-after examples (`lite`/`full`/`ultra`) & `rtk`/`snip` notes
+- `references/compression-modes.md` — EN/ID before-after examples (`lite`/`full`/`ultra`), domain packs, & `rtk`/`snip` notes
 - `scripts/trim_output.py` — Zero-dependency ANSI/duplicate-stripping CLI log compressor
-- `tests/test_razor.py` — Automated compression & error-preservation test suite
+- `scripts/razor_profile.py` — On-demand plugin & MCP profile switcher (`lean`, `on`, `off`, `full`, `restore`) with reversible backup
+- `tests/test_razor.py` — Automated compression & profile-switcher test suite
 
 ## When to Trigger / Search Keywords
 

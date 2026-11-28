@@ -22,6 +22,9 @@ Save **30–75% output tokens** and **60–90% noisy CLI input tokens** without 
 4. **Context & Tool-Output Diet**:
    - Grep/search before reading; read only target line ranges (`<= 150` lines), never whole large files or already-read unchanged lines.
    - Pipe noisy build/test logs through `python -B scripts/trim_output.py --max-lines 40` (or `rtk` / `snip` CLI proxy).
+   - **On-Demand Plugin & MCP Diet**: Keep unused plugins & MCPs disabled by default (`lean`), use local CLIs directly (`gh`, `ffmpeg`, `edge-tts`, `earshot`) instead of permanent MCPs, and toggle packs only when needed:
+     `python -B scripts/razor_profile.py --config-dir <AGENT_CONFIG_DIR> lean | on <pack|item> | off <pack|item> | full | restore | status`
+     *(Plugin/MCP changes take effect on reload or a new chat session.)*
 
 ---
 
