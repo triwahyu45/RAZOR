@@ -33,6 +33,7 @@
   - **Batch independent calls**: Run parallel reads, searches, or chained `edit -> verify` checks in 1 turn instead of 1 call per turn.
   - **Hard inline output cap (`<= 8.8 KB`)**: Head-tail fold verbose test/build logs via `trim_output.py` so tool outputs never spill to disk or bloat prompt cache.
 - **Session Hygiene**: Run `/compact` when a chat grows long to summarize history, and avoid switching models mid-chat on large contexts (prevents `cache=0` full re-encoding).
+- **Prompt-Cache Protection**: Stay on 1 model per long chat (`>50K` context) — switching models mid-chat resets prompt cache (`cache=0`) and re-bills the full context. Compact or start a fresh chat before `100K`; never waste a `/compact` call on inactive old chats (they cost 0 tokens idle).
 
 ---
 
