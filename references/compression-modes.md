@@ -28,6 +28,7 @@
   - [`rtk-ai/rtk`](https://github.com/rtk-ai/rtk) (Rust Token Killer) — compresses `git diff`, `pytest`, `cargo`, `npm` by 60–90%.
   - [`edouard-claude/snip`](https://github.com/edouard-claude/snip) — declarative YAML output filters in Go.
   - [`INK-Q/agy-fast`](https://github.com/INK-Q/agy-fast) (MIT, zero-dep Node.js) — non-invasive Antigravity plugin cutting ~34% turns / ~31% token quota via 5 batched local MCP tools (`batch_search`, `quick_outline`, `read_slices`, `apply_edits`+inline verify, `run_checks` with `<= 8.8 KB` inline cap).
+  - [`colbymchenry/codegraph`](https://github.com/colbymchenry/codegraph) (MIT, Rust kernel) — 100% local semantic code knowledge graph (`npm install -g @colbymchenry/codegraph`, run `codegraph init` once per large repo, then query via `codegraph explore` with 0 idle MCP overhead).
 - **Turn-Consolidation Rules (Zero-Dependency Discipline)**:
   - **Outline-first (`>300` lines)**: Map symbols/headings before reading targeted slices (`<= 150` lines).
   - **Batch independent calls**: Run parallel reads, searches, or chained `edit -> verify` checks in 1 turn instead of 1 call per turn.
