@@ -19,6 +19,7 @@ from pathlib import Path
 from typing import Any
 
 DEFAULT_LEAN_PLUGINS = [
+    "agy-fast",
     "chrome-devtools-plugin",
     "gemini-api",
     "modern-web-guidance-plugin",
