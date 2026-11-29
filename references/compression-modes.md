@@ -24,10 +24,15 @@
   ```bash
   pytest -v | python -B scripts/trim_output.py --max-lines 40 --stats
   ```
-- **Optional OS-wide CLI proxies**:
+- **Optional OS-wide CLI proxies & Antigravity accelerators**:
   - [`rtk-ai/rtk`](https://github.com/rtk-ai/rtk) (Rust Token Killer) — compresses `git diff`, `pytest`, `cargo`, `npm` by 60–90%.
   - [`edouard-claude/snip`](https://github.com/edouard-claude/snip) — declarative YAML output filters in Go.
-- **Session Hygiene**: Run `/compact` when a chat grows long to summarize history.
+  - [`INK-Q/agy-fast`](https://github.com/INK-Q/agy-fast) (MIT, zero-dep Node.js) — non-invasive Antigravity plugin cutting ~34% turns / ~31% token quota via 5 batched local MCP tools (`batch_search`, `quick_outline`, `read_slices`, `apply_edits`+inline verify, `run_checks` with `<= 8.8 KB` inline cap).
+- **Turn-Consolidation Rules (Zero-Dependency Discipline)**:
+  - **Outline-first (`>300` lines)**: Map symbols/headings before reading targeted slices (`<= 150` lines).
+  - **Batch independent calls**: Run parallel reads, searches, or chained `edit -> verify` checks in 1 turn instead of 1 call per turn.
+  - **Hard inline output cap (`<= 8.8 KB`)**: Head-tail fold verbose test/build logs via `trim_output.py` so tool outputs never spill to disk or bloat prompt cache.
+- **Session Hygiene**: Run `/compact` when a chat grows long to summarize history, and avoid switching models mid-chat on large contexts (prevents `cache=0` full re-encoding).
 
 ---
 
