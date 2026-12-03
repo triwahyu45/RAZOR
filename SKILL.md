@@ -1,6 +1,8 @@
 ---
-name: RAZOR
-description: 4-axis AI agent token optimization skill combining terse prose (lite/full/ultra), thinking-budget discipline for High/Extra-High models, YAGNI-first code efficiency ladder, and CLI tool-output compression.
+name: razor
+description: 4-axis AI agent token optimization skill combining terse prose modes (lite/full/ultra), thinking-budget discipline, YAGNI code efficiency, CLI output compression, and on-demand MCP/plugin pack toggling. Use when compressing agent token usage or toggling plugin packs. Do NOT use for workspace cleanliness or pre-push security audits (use pilot).
+license: MIT
+compatibility: Cross-platform, Python 3.10+
 ---
 
 # Razor — 4-Axis Token Diet
