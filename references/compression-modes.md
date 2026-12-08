@@ -29,6 +29,8 @@
   - [`edouard-claude/snip`](https://github.com/edouard-claude/snip) — declarative YAML output filters in Go.
   - [`INK-Q/agy-fast`](https://github.com/INK-Q/agy-fast) (MIT, zero-dep Node.js) — non-invasive Antigravity plugin cutting ~34% turns / ~31% token quota via 5 batched local MCP tools (`batch_search`, `quick_outline`, `read_slices`, `apply_edits`+inline verify, `run_checks` with `<= 8.8 KB` inline cap).
   - [`colbymchenry/codegraph`](https://github.com/colbymchenry/codegraph) (MIT, Rust kernel) — 100% local semantic code knowledge graph (`npm install -g @colbymchenry/codegraph`, run `codegraph init` once per large repo, then query via `codegraph explore` with 0 idle MCP overhead).
+  - [`headroomlabs-ai/headroom`](https://github.com/headroomlabs-ai/headroom) (Apache-2.0, `uv tool install headroom-ai`) — local context-compression proxy stripping noisy tool outputs/JSON/logs (`21–57%` fewer input tokens, `90%+` on repeated arrays/logs) before hitting the LLM.
+  - [`JuliusBrussee/caveman`](https://github.com/JuliusBrussee/caveman) (Apache-2.0, local companion skill) — ultra-terse output voice cutting ~65% output tokens while preserving exact payload/negations.
 - **Turn-Consolidation Rules (Zero-Dependency Discipline)**:
   - **Outline-first (`>300` lines)**: Map symbols/headings before reading targeted slices (`<= 150` lines).
   - **Batch independent calls**: Run parallel reads, searches, or chained `edit -> verify` checks in 1 turn instead of 1 call per turn.
@@ -53,3 +55,15 @@ python -B scripts/razor_profile.py --config-dir <AGENT_CONFIG_DIR> restore
 - **CLI-First**: Prefer `gh`, `ffmpeg`/`ffprobe`, `edge-tts`, and `earshot` directly in shell over permanent MCP servers.
 - **Available Packs**: `re`, `video`, `audio`, `3d`, `robotics`, `web`, `mobile`, `data`, `science`, `workspace`, `github`, `gpu`, `dev`, `market` (or pass individual plugin/MCP names).
 - **Backup**: First mutation automatically saves `config.json` and `mcp_config.json` under `<AGENT_CONFIG_DIR>/backups/razor_initial_backup/`. Reload or start a new chat for changes to apply.
+
+---
+
+## 4. Antigravity 4× KV-Cache Laws & Auto-MCP Lifecycle
+
+Cached prefix reads receive a **~95% discount** (`$0.15/1M` vs `$3/1M` fresh read), while thinking and output tokens are **never cached** (`$15/1M` = `100×` cached input):
+
+1. **Prefix-Exact Match (Static Top)**: Never place dynamic timestamps, turn numbers, or TODO lists inside `GEMINI.md` or `always_on` rules (a 1-token change near the top drops cache from `86% -> 0%` every turn). Keep `always_on` rules compact (`<< 20K` cap) and route topic-specific rules into `rules/*.md` with `trigger: model_decision`.
+2. **Stay Warm for the Same Job**: Opening a new chat starts 100% cold (`4×` quota cost on the same project). Stay in one warm chat while working on the same task; start a fresh chat only when switching domains.
+3. **Never Hop Models or Toggle MCPs Mid-Chat**: Every model maintains a separate KV cache. Use **Orchestrator** (plan once on high model, execute consecutively on fast model: ~19% faster, ~24% less quota) and set `/effort medium` default (`low` quick edits, `high`/`extra` hard work only).
+4. **Surgical Context Control**: Pass `@file` or `Ctrl+L` selections instead of pasting long logs; use `/btw <question>` for side questions (excluded from main history), `Undo to this point` instead of arguing in chat, and focused `/compact keep key decisions, file paths, and failing tests, then do the next step`.
+5. **Automated MCP Lifecycle**: Agents keep the profile **`lean`** by default, automatically run `razor_profile.py on <pack>` only when a task genuinely needs an MCP with no CLI equivalent, and automatically revert via `razor_profile.py lean` once that task finishes (changes apply on reload/new chat without breaking the active turn's cache).

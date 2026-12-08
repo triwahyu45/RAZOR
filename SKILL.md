@@ -24,9 +24,9 @@ Save **30–75% output tokens** and **60–90% noisy CLI input tokens** without 
 4. **Context & Tool-Output Diet**:
    - **Outline-first & batch turns**: Map symbols before reading `>300`-line files; read only target ranges (`<= 150` lines), batch parallel reads/edits/checks in 1 turn, and cap verbose tool output to `<= 8.8 KB` via `python -B scripts/trim_output.py --max-lines 40` (or `rtk` / `snip` / `INK-Q/agy-fast`).
    - **Script-First / Numbers-Before-Eyes**: Offload repeatable local processing (transcription, beat envelopes, media probing, loudness, SSIM, video export) to one-shot local CLI scripts returning compact JSON before loading images into LLM vision context.
-   - **On-Demand Plugin & MCP Diet**: Keep unused plugins & MCPs disabled by default (`lean`), use local CLIs directly (`gh`, `ffmpeg`, `edge-tts`, `earshot`) instead of permanent MCPs, and toggle packs only when needed:
+   - **Auto-MCP & Plugin Lifecycle (Zero Idle Bloat)**: Keep profile **`lean`** by default, prefer local CLIs (`gh`, `ffmpeg`, `nlm`, `edge-tts`, `earshot`, `headroom`) over MCPs, **auto-enable** a needed pack via `on <pack>` only between chats/reloads, and **auto-revert to `lean`** when that task finishes:
      `python -B scripts/razor_profile.py --config-dir <AGENT_CONFIG_DIR> lean | on <pack|item> | off <pack|item> | full | restore | status`
-     *(Plugin/MCP changes take effect on reload or a new chat session.)*
+   - **4× KV-Cache Hygiene**: Keep `GEMINI.md` / `always_on` rules 100% static (no dates/TODOs; use `trigger: model_decision` for topic rules), stay in the same warm chat for the same job, never switch models or MCPs mid-chat (use Orchestrator), use `/btw`, `Undo to this point`, and focused `/compact <keep ...>`.
 
 ---
 
