@@ -1,0 +1,46 @@
+{
+  "skill_name": "razor",
+  "version": "1.0",
+  "evals": [
+    {
+      "id": 1,
+      "type": "positive",
+      "prompt": "Aktifkan mode hemat token super ringkas (razor ultra), potong basa-basi jawaban AI, dan kompres output log pytest yang panjang memakai trim_output.py maksimal 40 baris.",
+      "expected_trigger": "razor"
+    },
+    {
+      "id": 2,
+      "type": "positive",
+      "prompt": "Matikan MCP dan plugin Antigravity yang sedang menganggur ke profil lean pakai razor_profile.py, dan aktifkan sementara hanya pack 3d/video saat dibutuhkan.",
+      "expected_trigger": "razor"
+    },
+    {
+      "id": 3,
+      "type": "positive",
+      "prompt": "Optimalkan efisiensi token & KV-cache Antigravity (4-axis token diet: terse prose, thinking budget, YAGNI code ladder, dan <= 8.8 KB cap output tool).",
+      "expected_trigger": "razor"
+    },
+    {
+      "id": 4,
+      "type": "negative",
+      "prompt": "Rapikan file sementara di root workspace, update WORKSPACE_STATE.md, dan jalankan pre-push audit SkillSpector via sync_skills.py.",
+      "expected_alternatives": [
+        "pilot"
+      ]
+    },
+    {
+      "id": 5,
+      "type": "negative",
+      "prompt": "Audit keamanan OWASP Top 10, jalankan SAST semgrep/bandit, dan buat pipeline GitHub Actions CI/CD dengan gitleaks.",
+      "expected_alternatives": [
+        "aegis"
+      ]
+    },
+    {
+      "id": 6,
+      "type": "task",
+      "prompt": "Sebutkan 4 sumbu Token Diet di RAZOR dan gate verifikasi setelah mengedit skrip trim_output.py.",
+      "expected_output": "4 sumbu: (1) Terse Prose (lite/full/ultra, answer-first, auto-clarity), (2) Thinking-Budget Discipline, (3) Code Efficiency Ladder (YAGNI-first), dan (4) Context & Tool-Output Diet (outline-first, <= 8.8 KB cap, auto-MCP lean via razor_profile.py, 4x KV-cache hygiene); verifikasi via python -B tests/test_razor.py dengan kompresi >= 60% tetap menjaga baris ERROR/FAILED."
+    }
+  ]
+}

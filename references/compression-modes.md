@@ -67,3 +67,14 @@ Cached prefix reads receive a **~95% discount** (`$0.15/1M` vs `$3/1M` fresh rea
 3. **Never Hop Models or Toggle MCPs Mid-Chat**: Every model maintains a separate KV cache. Use **Orchestrator** (plan once on high model, execute consecutively on fast model: ~19% faster, ~24% less quota) and set `/effort medium` default (`low` quick edits, `high`/`extra` hard work only).
 4. **Surgical Context Control**: Pass `@file` or `Ctrl+L` selections instead of pasting long logs; use `/btw <question>` for side questions (excluded from main history), `Undo to this point` instead of arguing in chat, and focused `/compact keep key decisions, file paths, and failing tests, then do the next step`.
 5. **Automated MCP Lifecycle**: Agents keep the profile **`lean`** by default, automatically run `razor_profile.py on <pack>` only when a task genuinely needs an MCP with no CLI equivalent, and automatically revert via `razor_profile.py lean` once that task finishes (changes apply on reload/new chat without breaking the active turn's cache).
+
+---
+
+## 5. Honest Verification & Anti-Hallucination Pitfalls (Zero-Waste QA)
+
+1. **Vision Anti-Sycophancy (`vision-anti-sycophancy`)**:
+   - Sending a leading YES/NO confirmation checklist to a vision model causes rubber-stamp `9/9 YES` hallucinations on broken frames and wastes revision rounds.
+   - Always prompt **blind adversarial LEFT-vs-RIGHT literal pixel descriptions** (exact object size, color, position, overlap, clipping, and motion lag) and use an independent cross-family vision critic when auditing visual parity.
+2. **Honest Candidate-vs-Reference Metrics (`orbit-v2-anti-cheating`)**:
+   - Never substitute temporal self-SSIM (frame `t` vs `t-1`) for real candidate-vs-reference SSIM, never crop `ref_frames/` as shortcut assets, and run visual/metric audits on native-vision reasoning models (zero silent fallback to non-vision or offline models).
+

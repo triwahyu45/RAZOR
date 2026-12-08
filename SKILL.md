@@ -19,7 +19,7 @@ Save **30–75% output tokens** and **60–90% noisy CLI input tokens** without 
    - **Auto-Clarity**: Never drop `not`/`never`/`no`, exact numbers, paths, commands, or error lines. Switch to full prose for security/destructive warnings or when user says `elaborate`.
 2. **Thinking-Budget Discipline (High / Extra-High Models)**:
    - Think in short fragments only to decide. Never restate the prompt or double-draft code/replies inside thinking.
-3. **Code Efficiency Ladder (YAGNI-First)**:
+3. **Code Efficiency Ladder (YAGNI-First)** *(pairs with installed local `ponytail` & `karpathy-guidelines` kits)*:
    - Stop at the first rung that holds: (1) Needed at all? → (2) Already in codebase? → (3) Stdlib? → (4) Native platform/installed dep? → (5) Minimum working diff.
 4. **Context & Tool-Output Diet**:
    - **Outline-first & batch turns**: Map symbols before reading `>300`-line files; read only target ranges (`<= 150` lines), batch parallel reads/edits/checks in 1 turn, and cap verbose tool output to `<= 8.8 KB` via `python -B scripts/trim_output.py --max-lines 40` (or `rtk` / `snip` / `INK-Q/agy-fast`).
