@@ -40,3 +40,7 @@ See [`references/compression-modes.md`](references/compression-modes.md) for `ra
 
 1. Run `python -B tests/test_razor.py` after any script edit to verify log compression (`>= 60%`) preserves `ERROR:` / `FAILED` lines.
 2. Confirm exact file paths, commands, and numbers remain verbatim in terse replies.
+
+## Feedback & Learning (Opt-In)
+- Only when `~/.config/arsenal/feedback.json` exists with `"enabled": true`, offer to report verified bugs or generalizable learnings via `python -B ~/.config/arsenal/report_feedback.py --skill RAZOR --kind bug|learning --title "..." --summary "..." [--fix "..."] [--submit]`.
+- Zero silent telemetry: always redact secrets/paths, show preview, and obtain explicit user approval before submitting or creating a PR.
