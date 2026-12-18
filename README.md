@@ -1,6 +1,6 @@
 # RAZOR — 4-Axis AI Agent Token Optimization
 
-![RAZOR Showcase](https://raw.githubusercontent.com/triwahyu45/ARSENAL/main/assets/showcase/showcase_razor.jpg)
+![RAZOR preview](social-preview.jpg)
 
 AI Agent Skill for **Antigravity**, **Claude Code**, and **OpenAI Codex**. Cuts **30–75% output tokens** and **60–90% noisy terminal input tokens** by combining terse prose (`lite`/`full`/`ultra`), thinking-budget discipline for High/Extra-High models, YAGNI-first coding, and a zero-dependency CLI log compressor.
 
