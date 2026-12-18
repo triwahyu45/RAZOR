@@ -39,6 +39,7 @@ def test_razor_profile() -> None:
         cfg_dir = Path(tmp)
         initial_cfg = {
             "plugins": {
+                "agy-fast": {"enabled": True},
                 "chrome-devtools-plugin": {"enabled": True, "installedFrom": {"id": "p1"}},
                 "gemini-api": {"enabled": True, "installedFrom": {"id": "p2"}},
                 "modern-web-guidance-plugin": {"enabled": True},
@@ -51,6 +52,7 @@ def test_razor_profile() -> None:
         secret_marker = "dummy-header-val-not-logged"
         initial_mcp = {
             "mcpServers": {
+                "codegraph": {"command": "codegraph.cmd", "args": ["serve", "--mcp"]},
                 "rea": {"command": "node", "args": ["rea.mjs"]},
                 "kura": {"command": "python", "args": ["server.py"]},
                 "github-mcp-server": {
@@ -64,12 +66,8 @@ def test_razor_profile() -> None:
 
         st_lean = apply_lean(cfg_dir)
         assert st_lean["has_backup"] is True
-        assert st_lean["enabled_plugins"] == [
-            "chrome-devtools-plugin",
-            "gemini-api",
-            "modern-web-guidance-plugin",
-        ]
-        assert st_lean["active_mcps"] == []
+        assert st_lean["enabled_plugins"] == ["agy-fast"]
+        assert st_lean["active_mcps"] == ["codegraph"]
         assert st_lean["disabled_mcps"] == ["github-mcp-server", "kura", "rea"]
 
         cfg_after_lean = json.loads((cfg_dir / "config.json").read_text(encoding="utf-8"))
@@ -78,15 +76,15 @@ def test_razor_profile() -> None:
 
         st_on = toggle_targets(cfg_dir, ["re", "kura", "figma"], enable=True)
         assert "figma" in st_on["enabled_plugins"]
-        assert st_on["active_mcps"] == ["kura", "rea"]
+        assert st_on["active_mcps"] == ["codegraph", "kura", "rea"]
 
         st_off = toggle_targets(cfg_dir, ["re"], enable=False)
-        assert st_off["active_mcps"] == ["kura"]
+        assert st_off["active_mcps"] == ["codegraph", "kura"]
         assert "rea" in st_off["disabled_mcps"]
 
         st_full = apply_full(cfg_dir)
         assert len(st_full["disabled_plugins"]) == 0
-        assert st_full["active_mcps"] == ["github-mcp-server", "kura", "rea"]
+        assert st_full["active_mcps"] == ["codegraph", "github-mcp-server", "kura", "rea"]
 
         # CLI stdout must never leak header values
         proc = subprocess.run(
@@ -105,7 +103,7 @@ def test_razor_profile() -> None:
         assert secret_marker not in proc.stdout
 
         st_restored = restore_backup(cfg_dir)
-        assert st_restored["active_mcps"] == ["github-mcp-server", "kura", "rea"]
+        assert st_restored["active_mcps"] == ["codegraph", "github-mcp-server", "kura", "rea"]
         assert not (cfg_dir / "mcp_disabled.json").exists()
         restored_mcp = json.loads((cfg_dir / "mcp_config.json").read_text(encoding="utf-8"))
         assert restored_mcp == initial_mcp

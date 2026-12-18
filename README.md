@@ -1,10 +1,8 @@
-# RAZOR — 4-Axis AI Agent Token Optimization
+# RAZOR — 5-Axis AI Agent Token Optimization
 
-![RAZOR preview](social-preview.jpg)
+![RAZOR Showcase](https://raw.githubusercontent.com/triwahyu45/ARSENAL/main/assets/showcase/showcase_razor.jpg)
 
-AI Agent Skill for **Antigravity**, **Claude Code**, and **OpenAI Codex**. Cuts **30–75% output tokens** and **60–90% noisy terminal input tokens** by combining terse prose (`lite`/`full`/`ultra`), thinking-budget discipline for High/Extra-High models, YAGNI-first coding, and a zero-dependency CLI log compressor.
-
----
+AI Agent Skill for **Antigravity**, **Claude Code**, and **OpenAI Codex**. Reduces repeated context and noisy CLI output through terse prose, one-shot planning, CodeGraph-first code discovery, bounded shell output, and an on-demand lean MCP/plugin profile.
 
 ## Quick Install (Claude Code / Codex / Antigravity)
 
@@ -18,24 +16,21 @@ AI Agent Skill for **Antigravity**, **Claude Code**, and **OpenAI Codex**. Cuts 
 git clone https://github.com/triwahyu45/RAZOR.git ~/.claude/skills/RAZOR
 ```
 
----
+## Requirements
 
-## Requirements & Dependencies
-
-- **Runtime**: **Python 3.10+** (pure stdlib)
-- **Optional CLI Proxies**: `rtk` (`rtk-ai/rtk`) or `snip` (`edouard-claude/snip`)
-- **API Keys / Secrets**: None
-
----
+- Python 3.10+ (standard library) for profile management and output compression.
+- Optional: `@colbymchenry/codegraph` for local code discovery. CodeGraph is not required; targeted native search remains the fallback.
+- No API keys required by RAZOR.
 
 ## Included Files
 
-- `SKILL.md` — 4-Axis Token Diet, mode toggles, & Self-Audit Gate
-- `references/compression-modes.md` — EN/ID before-after examples (`lite`/`full`/`ultra`), domain packs, & `rtk`/`snip` notes
-- `scripts/trim_output.py` — Zero-dependency ANSI/duplicate-stripping CLI log compressor
-- `scripts/razor_profile.py` — On-demand plugin & MCP profile switcher (`lean`, `on`, `off`, `full`, `restore`) with reversible backup
-- `tests/test_razor.py` — Automated compression & profile-switcher test suite
+- `SKILL.md` — five-axis token diet and operating rules.
+- `references/codegraph-workflow.md` — local-only setup, focused exploration, and agent interoperability.
+- `references/compression-modes.md` — `lite`/`full`/`ultra`, CLI output compression, and examples.
+- `scripts/trim_output.py` — zero-dependency ANSI/duplicate-stripping CLI log compressor.
+- `scripts/razor_profile.py` — reversible plugin/MCP profile switching (`lean`, `on`, `off`, `full`, `restore`).
+- `tests/test_razor.py` — automated compression and profile-switcher tests.
 
-## When to Trigger / Search Keywords
+## Trigger Keywords
 
-`razor`, `save tokens`, `hemat token`, `concise`, `caveman`, `terse`, `short answer`, `trim_output`, `rtk`
+`razor`, `save tokens`, `hemat token`, `concise`, `short answer`, `trim_output`, `codegraph`

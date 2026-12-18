@@ -20,10 +20,8 @@ from typing import Any
 
 DEFAULT_LEAN_PLUGINS = [
     "agy-fast",
-    "chrome-devtools-plugin",
-    "gemini-api",
-    "modern-web-guidance-plugin",
 ]
+DEFAULT_LEAN_MCPS = ["codegraph"]
 
 PACKS: dict[str, dict[str, list[str]]] = {
     "re": {"plugins": [], "mcps": ["rea"]},
@@ -162,7 +160,7 @@ def apply_lean(
     p = _paths(config_dir)
 
     keep_p = set(DEFAULT_LEAN_PLUGINS if keep_plugins is None else keep_plugins)
-    keep_m = set([] if keep_mcps is None else keep_mcps)
+    keep_m = set(DEFAULT_LEAN_MCPS if keep_mcps is None else keep_mcps)
 
     cfg = _load_json(p["config"], {"plugins": {}})
     plugins = cfg.setdefault("plugins", {})
@@ -350,7 +348,7 @@ def main() -> int:
     p_bak = sub.add_parser("backup", help="Create initial config backup.")
     p_bak.add_argument("--force", action="store_true", help="Overwrite existing backup.")
 
-    p_lean = sub.add_parser("lean", help="Disable non-essential plugins and all MCPs.")
+    p_lean = sub.add_parser("lean", help="Keep agy-fast + codegraph; disable other plugins and MCPs.")
     p_lean.add_argument("--keep-plugins", nargs="*", default=None)
     p_lean.add_argument("--keep-mcps", nargs="*", default=None)
 
