@@ -50,10 +50,7 @@ Use [`references/codegraph-workflow.md`](references/codegraph-workflow.md) for s
 
 After editing RAZOR scripts, run `python -B tests/test_razor.py`. Preserve exact paths, commands, numbers, and actionable errors in user-facing results.
 
-## Weekly Update Check (Read-Only)
+## Updates & Feedback (Optional)
 
-At most once every 7 days, if `~/.config/arsenal/check_updates.py` exists, run `python -B ~/.config/arsenal/check_updates.py --quiet`. It compares local commit SHAs against public `triwahyu45/ARSENAL/skills.lock` over HTTPS with zero telemetry, zero user/device identifiers, and never auto-overwrites files. When an update exists, notify the user with the manual update command (`git pull --ff-only` or re-run the installer); stay silent otherwise. Disable anytime with `--disable`.
-
-## Optional Skill Feedback (One-Time Consent)
-
-Feedback is off unless the user opted in through the ARSENAL installer. Missing or outdated `~/.config/arsenal/feedback.json` means off. Never interrupt work for feedback. An opted-in agent may report only skill name, category, a concise generalized summary, and an optional verified fix—never raw prompts, transcripts, files, user/account identifiers, credentials, or passive usage data. Never submit to a public repo or URL.
+- **Weekly update check (read-only):** At most every 7 days, if `~/.config/arsenal/check_updates.py` exists, run `python -B ~/.config/arsenal/check_updates.py --quiet` (zero telemetry, never auto-overwrites; disable with `--disable`).
+- **Private feedback (opt-in):** Missing/outdated `~/.config/arsenal/feedback.json` means **off**; never interrupt work or send raw prompts, transcripts, files, IDs, or telemetry. Only when the user explicitly reports a skill issue/improvement while opted in, run `python -B ~/.config/arsenal/report_feedback.py --skill RAZOR --kind correction|bug|feature|learning --title "..." --summary "..." [--fix "..."] --submit` (owner-only private inbox or local outbox; never public fallback; revoke with `--consent off`).
