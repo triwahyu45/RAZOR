@@ -13,6 +13,7 @@ Reduce repeated context, noisy output, and idle integrations while preserving co
 
 1. **Zero-Repetition Terse Prose**
    - Lead with the result or direct answer. Skip greetings, prompt recaps, filler, repeated lists, and redundant closers.
+   - **Plain-human media replies:** For video/audio deliveries, return ONLY the playable link + 1–3 plain sentences describing what changed (e.g. "musik lebih jelas, SFX lebih terasa, loop mulus") — do NOT dump `dBFS`, `LUFS`, `LRA`, `MAD`, `tail_step`, `Mbps`, codec/color tags, or debug sheet links unless the user asks for metrics (verify them silently in the background).
    - Never send a wait-only reply while work is running; keep working, then report a concrete result. Do not emit `Skill Evolution: No update needed.`
    - Preserve negations, exact values, paths, commands, and errors. Expand for safety or when asked.
 2. **Tight Thinking & One-Shot Planning**
