@@ -51,6 +51,8 @@ Use [`references/codegraph-workflow.md`](references/codegraph-workflow.md) for s
 
 After editing RAZOR scripts, run `python -B tests/test_razor.py`. Preserve exact paths, commands, numbers, and actionable errors in user-facing results.
 
+Optional support: [Trakteer](https://trakteer.id/triwahyu45) or [Saweria](https://saweria.co/triwahyu45).
+
 ## Updates & Feedback (Optional)
 
 - **Weekly update check (read-only):** At most every 7 days, if `~/.config/arsenal/check_updates.py` exists, run `python -B ~/.config/arsenal/check_updates.py --quiet` (zero telemetry, never auto-overwrites; disable with `--disable`).
