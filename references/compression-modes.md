@@ -78,3 +78,15 @@ Cached prefix reads receive a **~95% discount** (`$0.15/1M` vs `$3/1M` fresh rea
 2. **Honest Candidate-vs-Reference Metrics (`orbit-v2-anti-cheating`)**:
    - Never substitute temporal self-SSIM (frame `t` vs `t-1`) for real candidate-vs-reference SSIM, never crop `ref_frames/` as shortcut assets, and run visual/metric audits on native-vision reasoning models (zero silent fallback to non-vision or offline models).
 
+---
+
+## 6. Lightweight Multi-Agent Harness Patterns (Distilled from `jcode`)
+
+Architectural lessons from [`1jehuang/jcode`](https://github.com/1jehuang/jcode) (native Rust, ~19 ms startup, ~0.67–3.3 MiB *marginal* RAM per extra headless session vs 80–194 MiB in duplicate runtimes):
+
+1. **One Shared Persistent Daemon (Amortized Runtime)**: When building or choosing multi-agent tooling, host sessions inside one persistent background process instead of spawning a fresh Electron/Node/Python runtime per worker — report *base + marginal RAM per session*, never hide base overhead.
+2. **File Read-Set Conflict Notifications**: In parallel swarms touching one repo, track which files each agent has read; when Agent A edits a file Agent B already read, alert Agent B immediately (inspect diff or ignore) instead of letting stale edits collide silently.
+3. **Cache-Cold Warnings**: Surface a subtle warning before/after provider prompt-cache TTL expiry (e.g. >5 min idle on Anthropic caches) so long-running swarms avoid accidental full-context re-billing.
+4. **Scoped Agent Messaging & Hot-Reload**: Prefer lightweight direct/team-scoped channels over broadcasting full histories to every worker; when iterating on long-lived daemon tooling, build and test cleanly before atomically reloading active sessions.
+5. **Measure Honestly**: Distinguish *headless shared-daemon PSS* from *full GUI/TUI memory*, and note modality limits (e.g. frame-only video without audio under certain OAuth sign-ins).
+

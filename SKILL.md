@@ -46,7 +46,7 @@ python -B "$env:USERPROFILE\.gemini\config\skills\razor\scripts\razor_profile.py
 python -B "$env:USERPROFILE\.gemini\config\skills\razor\scripts\razor_profile.py" --config-dir "$env:USERPROFILE\.gemini\config" lean
 ```
 
-Use [`references/codegraph-workflow.md`](references/codegraph-workflow.md) for setup, local-only indexing, and cross-agent use. For response modes and CLI compression, see [`references/compression-modes.md`](references/compression-modes.md).
+Use [`references/codegraph-workflow.md`](references/codegraph-workflow.md) for setup, local-only indexing, and cross-agent use. For response modes, CLI compression, and lightweight multi-agent harness patterns (distilled from `jcode`), see [`references/compression-modes.md`](references/compression-modes.md).
 
 ## Quick Workflow
 
