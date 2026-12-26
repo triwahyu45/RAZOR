@@ -1,6 +1,6 @@
 ---
 name: razor
-description: 5-axis AI agent token optimization combining terse prose, one-shot planning, CodeGraph-first code discovery, zero-retry CLI/output discipline, and a lean MCP/plugin profile. Use to reduce repeated context and tool waste without losing accuracy or safety.
+description: "5-axis AI agent token optimization combining terse prose, one-shot planning, CodeGraph-first code discovery, zero-retry CLI/output discipline, and a lean MCP/plugin profile. Use when reducing repeated context, noisy tool output, or idle MCP/plugin overhead without losing accuracy or safety. NOT for disk cleanup/cache bloat (sweep) or repo hygiene/git security (pilot)."
 license: MIT
 compatibility: Cross-platform, Python 3.10+, Node.js for CodeGraph
 ---
@@ -8,6 +8,7 @@ compatibility: Cross-platform, Python 3.10+, Node.js for CodeGraph
 # RAZOR — 5-Axis Token Diet v2.0
 
 Reduce repeated context, noisy output, and idle integrations while preserving correctness, safety, and useful detail.
+- **Golden Starter**: [`templates/razor_output_filter.py`](templates/razor_output_filter.py) (compact CLI output filter stub for keeping command logs bounded).
 
 ## Five Axes
 
@@ -46,6 +47,25 @@ python -B "$env:USERPROFILE\.gemini\config\skills\razor\scripts\razor_profile.py
 ```
 
 Use [`references/codegraph-workflow.md`](references/codegraph-workflow.md) for setup, local-only indexing, and cross-agent use. For response modes and CLI compression, see [`references/compression-modes.md`](references/compression-modes.md).
+
+## Quick Workflow
+
+1. Check active MCP/plugin profile via `razor_profile.py status` and switch to `lean` when heavy packs are idle.
+2. Query `codegraph_explore` once before grepping indexed repositories; read only returned line ranges.
+3. Run bounded CLI commands (PowerShell 5.1 safe quoting, redirected long logs, or [`templates/razor_output_filter.py`](templates/razor_output_filter.py)).
+4. Reply result-first with exact paths/errors and zero filler or repeated numbers.
+
+## Top Pitfalls
+
+- Using bash `&&` or fragile inline `python -c` quoting inside Windows PowerShell 5.1 (causes wasted retries).
+- Dumping raw JSON, full logs, or internal media metrics instead of concise human-first summaries.
+- Leaving heavy MCP packs enabled after finishing a domain task, bloating every subsequent turn.
+- Rereading unchanged files or repeating identical commands whose valid results are already in context.
+
+## Example Prompt → Output
+
+- **Prompt:** "Check which MCP profile is active and switch back to lean mode."
+- **Output:** `razor_profile.py ... status` → `razor_profile.py ... lean` → concise confirmation (`lean` active: `agy-fast` + `codegraph`).
 
 ## Mandatory Self-Audit
 
