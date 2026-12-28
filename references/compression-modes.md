@@ -25,7 +25,7 @@
   pytest -v | python -B scripts/trim_output.py --max-lines 40 --stats
   ```
 - **Optional OS-wide CLI proxies & Antigravity accelerators**:
-  - [`rtk-ai/rtk`](https://github.com/rtk-ai/rtk) (Rust Token Killer) — compresses `git diff`, `pytest`, `cargo`, `npm` by 60–90%.
+  - [`rtk-ai/rtk`](https://github.com/rtk-ai/rtk) (Rust Token Killer, `v1.4.0+`) — compresses `git diff`, `pytest`, `cargo`, `npm` by 60–90%. Native Antigravity setup: `rtk init -g --agent antigravity` + restart once; verify with `rtk gain` *(if `winget` blocks user-scope from an elevated Windows shell, extract the SHA-256-verified official GitHub Release zip to `%LOCALAPPDATA%\Programs\rtk\` and append to User `PATH` idempotently, matching the exact filename line in multi-line checksum files)*.
   - [`edouard-claude/snip`](https://github.com/edouard-claude/snip) — declarative YAML output filters in Go.
   - [`INK-Q/agy-fast`](https://github.com/INK-Q/agy-fast) (MIT, zero-dep Node.js) — non-invasive Antigravity plugin cutting ~34% turns / ~31% token quota via 5 batched local MCP tools (`batch_search`, `quick_outline`, `read_slices`, `apply_edits`+inline verify, `run_checks` with `<= 8.8 KB` inline cap).
   - [`colbymchenry/codegraph`](https://github.com/colbymchenry/codegraph) (MIT, Rust kernel) — 100% local semantic code knowledge graph (`npm install -g @colbymchenry/codegraph`, run `codegraph init` once per large repo, then query via `codegraph explore` with 0 idle MCP overhead).
