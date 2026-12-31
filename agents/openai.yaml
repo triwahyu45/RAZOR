@@ -1,0 +1,4 @@
+interface:
+  display_name: "RAZOR"
+  short_description: "Reduce context and token cost while preserving task detail."
+  brand_color: "#64748B"
