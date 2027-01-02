@@ -1,6 +1,6 @@
 ---
 name: razor
-description: "5-axis AI agent token optimization combining terse prose, one-shot planning, CodeGraph-first code discovery, zero-retry CLI/output discipline, and a lean MCP/plugin profile. Use when reducing repeated context, noisy tool output, or idle MCP/plugin overhead without losing accuracy or safety. NOT for disk cleanup/cache bloat (sweep) or repo hygiene/git security (pilot)."
+description: "5-axis AI agent token optimization: terse prose, one-shot planning, CodeGraph-first search, bounded CLI output, and lean MCP profiles. Use when cutting repeated context, noisy tool output, or idle MCP overhead without losing accuracy or safety. NOT for disk cleanup (sweep) or repo security (pilot)."
 license: MIT
 compatibility: Cross-platform, Python 3.10+, Node.js for CodeGraph
 ---
